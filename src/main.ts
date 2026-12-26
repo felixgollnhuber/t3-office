@@ -421,6 +421,8 @@ async function main() {
         lastClick = null;
         openThread(again.id);
         open(again.id);
+        // the first click had already started closing the sheet
+        if (fly.spot === agentSpot && agentId === again.id) focusOn(agentSpot);
         return;
       }
       noteClick(pickAt(ev.clientX, ev.clientY, true));
